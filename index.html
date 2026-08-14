@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Boutique — Commande WhatsApp</title>
+<meta name="description" content="Passez commande en moins d'une minute, directement envoyée sur WhatsApp." />
+
+<!-- Polices : une display géométrique + une police texte + une police mono pour le ticket -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =====================================================================
+     EN-TÊTE
+     ===================================================================== -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="brand">
+      <img class="brand__logo" id="brandLogo" src="logo.png" alt="logo" />
+      <div class="brand__meta">
+        <p class="brand__name" id="brandName">Nom de la boutique</p>
+        <p class="brand__trust" id="brandTrust">Livraison rapide • Paiement à la livraison</p>
+      </div>
+    </div>
+    <span class="header-badge">
+      <span class="header-badge__dot"></span>
+      Commande rapide sur WhatsApp
+    </span>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <div class="layout">
+
+      <!-- =================================================================
+           COLONNE GAUCHE : PRODUIT + FORMULAIRE
+           ================================================================= -->
+      <div class="layout__left">
+
+        <!-- Fiche produit -->
+        <section class="product-card" aria-labelledby="productName">
+          <div class="product-card__image-wrap">
+            <img class="product-card__image" id="productImage" src="product.png" alt="produit" />
+            <span class="product-card__discount" id="productDiscount" hidden></span>
+            <span class="product-card__stock" id="productStock">En stock</span>
+          </div>
+          <div class="product-card__body">
+            <h1 class="product-card__name" id="productName">Nom du produit</h1>
+            <div class="product-card__prices">
+              <span class="product-card__price" id="productPrice">0 FCFA</span>
+              <span class="product-card__old-price" id="productOldPrice" hidden></span>
+            </div>
+            <p class="product-card__desc" id="productDesc">Description courte du produit.</p>
+          </div>
+        </section>
+
+        <!-- Formulaire de commande -->
+        <form class="order-form" id="orderForm" novalidate>
+
+          <!-- Informations client -->
+          <div class="form-section">
+            <h2 class="form-section__title"><span class="eyebrow-icon">👤</span> Vos informations</h2>
+
+            <div class="field" id="field-fullName">
+              <label for="fullName">Nom complet</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Ex : Awa Koné" autocomplete="name" />
+              <p class="field-error">⚠ Merci d'indiquer votre nom complet.</p>
+            </div>
+
+            <div class="field" id="field-phone">
+              <label for="phone">Numéro WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="Ex : 07 00 00 00 00" autocomplete="tel" inputmode="tel" />
+              <p class="field-error">⚠ Merci d'indiquer un numéro WhatsApp valide.</p>
+            </div>
+          </div>
+
+          <!-- Commande -->
+          <div class="form-section">
+            <h2 class="form-section__title"><span class="eyebrow-icon">📦</span> Votre commande</h2>
+
+            <div class="field" id="field-product" hidden>
+              <label for="productSelect">Produit</label>
+              <select id="productSelect" name="productSelect"></select>
+            </div>
+
+            <div class="field-row">
+              <div class="field" id="field-size" hidden>
+                <label for="size">Taille <span class="optional">(optionnel)</span></label>
+                <select id="size" name="size"></select>
+              </div>
+              <div class="field" id="field-color" hidden>
+                <label for="color">Couleur <span class="optional">(optionnel)</span></label>
+                <select id="color" name="color"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="quantity">Quantité</label>
+              <div class="qty-control">
+                <button type="button" id="qtyMinus" aria-label="Diminuer la quantité">−</button>
+                <input type="text" id="quantity" name="quantity" value="1" inputmode="numeric" aria-live="polite" />
+                <button type="button" id="qtyPlus" aria-label="Augmenter la quantité">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Livraison -->
+          <div class="form-section">
+            <h2 class="form-section__title"><span class="eyebrow-icon">🚚</span> Livraison</h2>
+
+            <div class="field" id="field-city">
+              <label for="city">Commune / Ville</label>
+              <input type="text" id="city" name="city" placeholder="Ex : Cocody, Abidjan" autocomplete="address-level2" />
+              <p class="field-error">⚠ Merci d'indiquer votre commune ou ville.</p>
+            </div>
+
+            <div class="field" id="field-address">
+              <label for="address">Adresse détaillée</label>
+              <textarea id="address" name="address" placeholder="Quartier, rue, point de repère…" autocomplete="street-address"></textarea>
+              <p class="field-error">⚠ Merci de préciser votre adresse.</p>
+            </div>
+          </div>
+
+          <!-- Paiement -->
+          <div class="form-section">
+            <h2 class="form-section__title"><span class="eyebrow-icon">💳</span> Paiement</h2>
+            <div class="field" id="field-payment">
+              <div class="pay-options" id="paymentOptions"></div>
+              <p class="field-error">⚠ Merci de choisir un mode de paiement.</p>
+            </div>
+          </div>
+
+          <!-- Commentaire -->
+          <div class="form-section">
+            <h2 class="form-section__title"><span class="eyebrow-icon">📝</span> Commentaire</h2>
+            <div class="field">
+              <label for="comment">Instructions supplémentaires <span class="optional">(optionnel)</span></label>
+              <textarea id="comment" name="comment" placeholder="Précisions pour le vendeur ou le livreur…"></textarea>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- =================================================================
+           COLONNE DROITE : LE TICKET (récapitulatif en temps réel)
+           ================================================================= -->
+      <div class="layout__right">
+        <aside class="ticket" aria-label="Récapitulatif de la commande">
+          <div class="ticket__head">
+            <p class="ticket__label">Récapitulatif</p>
+            <p class="ticket__store" id="ticketStore">Nom de la boutique</p>
+          </div>
+          <div class="ticket__body">
+            <div class="ticket__row"><span>Produit</span><span id="ticketProduct">—</span></div>
+            <div class="ticket__row"><span>Prix unitaire</span><span id="ticketUnitPrice">0 FCFA</span></div>
+            <div class="ticket__row"><span>Quantité</span><span id="ticketQty">1</span></div>
+            <hr class="ticket__divider" />
+            <div class="ticket__total">
+              <span class="ticket__total-label">Total</span>
+              <span class="ticket__total-value" id="ticketTotal">0 FCFA</span>
+            </div>
+          </div>
+          <div class="ticket__perforation" aria-hidden="true"></div>
+          <div class="ticket__cta">
+            <button type="button" class="btn-whatsapp" id="submitBtn">
+              <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.61 1.9 6.484L4 29l7.71-1.865A11.94 11.94 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm6.995 17.19c-.297.836-1.47 1.53-2.41 1.73-.64.135-1.475.243-4.29-.92-3.6-1.49-5.91-5.13-6.09-5.37-.174-.24-1.452-1.933-1.452-3.686 0-1.753.9-2.61 1.22-2.97.32-.36.7-.45.933-.45.234 0 .467.002.67.012.216.01.505-.082.79.603.297.714 1.01 2.467 1.098 2.646.088.18.147.39.03.63-.117.24-.176.39-.35.6-.174.21-.366.468-.523.63-.174.18-.356.375-.153.735.204.36.907 1.497 1.947 2.424 1.338 1.194 2.466 1.564 2.826 1.74.36.176.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.12 2.1.99 2.46 1.17.36.18.6.27.687.42.087.15.087.87-.21 1.706z"/></svg>
+              <span id="submitBtnLabel">Commander sur WhatsApp</span>
+            </button>
+            <p class="ticket__note">Vous serez redirigé vers WhatsApp pour confirmer.</p>
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p id="footerText">© Nova Beauty — Ce site ne stocke aucune donnée. Vos informations sont envoyées uniquement par WhatsApp.</p>
+</footer>
+
+<!-- Barre sticky mobile : total + bouton toujours visibles -->
+<div class="mobile-bar">
+  <div class="mobile-bar__total">
+    <span class="mobile-bar__total-label">Total</span>
+    <span class="mobile-bar__total-value" id="mobileTotal">0 FCFA</span>
+  </div>
+  <button type="button" class="btn-whatsapp" id="submitBtnMobile">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.697 4.61 1.9 6.484L4 29l7.71-1.865A11.94 11.94 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm6.995 17.19c-.297.836-1.47 1.53-2.41 1.73-.64.135-1.475.243-4.29-.92-3.6-1.49-5.91-5.13-6.09-5.37-.174-.24-1.452-1.933-1.452-3.686 0-1.753.9-2.61 1.22-2.97.32-.36.7-.45.933-.45.234 0 .467.002.67.012.216.01.505-.082.79.603.297.714 1.01 2.467 1.098 2.646.088.18.147.39.03.63-.117.24-.176.39-.35.6-.174.21-.366.468-.523.63-.174.18-.356.375-.153.735.204.36.907 1.497 1.947 2.424 1.338 1.194 2.466 1.564 2.826 1.74.36.176.57.15.78-.09.21-.24.9-1.05 1.14-1.41.24-.36.48-.3.81-.18.33.12 2.1.99 2.46 1.17.36.18.6.27.687.42.087.15.087.87-.21 1.706z"/></svg>
+  </button>
+</div>
+
+<!-- Toast de notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

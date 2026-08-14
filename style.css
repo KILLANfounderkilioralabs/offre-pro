@@ -1,0 +1,607 @@
+/* =========================================================================
+   TEMPLATE — Formulaire de commande WhatsApp pour TikTokeurs
+   KilioraLabs — Design system
+
+   Comment personnaliser les couleurs :
+   -> Les variables ci-dessous sont écrasées automatiquement par script.js
+      à partir de l'objet STORE (voir STORE.primaryColor).
+      Tu peux aussi les changer ici à la main si besoin.
+   ========================================================================= */
+
+:root {
+  /* --- Palette neutre (fixe, ne pas changer d'un client à l'autre) --- */
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --ink: #14151a;
+  --muted: #6e6e76;
+  --line: #e4e4e0;
+  --line-strong: #cfcfca;
+  --error: #e0293e;
+  --success: #16a34a;
+
+  /* --- Couleur d'accent énergie "TikTok" (fixe) --- */
+  --hype: #ff3b5c;
+
+  /* --- Couleur principale de la boutique (surchargée par STORE.primaryColor) --- */
+  --accent: #16a34a;
+  --accent-ink: #ffffff;
+  --accent-dark: #0e7a37;
+
+  /* --- Typo --- */
+  --font-display: "Clash Display", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", "SFMono-Regular", Menlo, monospace;
+
+  /* --- Rythme --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-soft: 0 1px 2px rgba(20, 21, 26, 0.04), 0 8px 24px rgba(20, 21, 26, 0.06);
+  --shadow-lift: 0 12px 32px rgba(20, 21, 26, 0.12);
+}
+
+/* =========================================================================
+   RESET
+   ========================================================================= */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+input, select, textarea {
+  font-family: inherit;
+  font-size: 16px; /* évite le zoom auto iOS */
+}
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   HEADER
+   ========================================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 246, 244, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.brand__logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--ink);
+}
+.brand__meta { min-width: 0; }
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.1;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand__trust {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.header-badge__dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* =========================================================================
+   LAYOUT PRINCIPAL
+   ========================================================================= */
+.page {
+  padding: 24px 0 140px; /* espace pour la barre sticky mobile */
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media (min-width: 940px) {
+  .page { padding-bottom: 64px; }
+  .layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+    gap: 48px;
+  }
+  .layout__right {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+/* =========================================================================
+   PRODUIT
+   ========================================================================= */
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.product-card__image-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--line);
+  overflow: hidden;
+}
+.product-card__image {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.product-card__discount {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--hype);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.product-card__stock {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: rgba(20, 21, 26, 0.85);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.product-card__stock::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.product-card__stock[data-out="true"]::before { background: var(--error); }
+
+.product-card__body { padding: 22px 22px 26px; }
+.product-card__name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+.product-card__prices {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.product-card__price {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+.product-card__old-price {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.product-card__desc {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin: 0;
+}
+
+/* =========================================================================
+   FORMULAIRE
+   ========================================================================= */
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.form-section {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 20px 22px;
+}
+.form-section__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+.form-section__title .eyebrow-icon {
+  font-size: 15px;
+}
+
+.field {
+  margin-bottom: 14px;
+}
+.field:last-child { margin-bottom: 0; }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.field label .optional {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+}
+.field input[type="text"],
+.field input[type="tel"],
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.field textarea { resize: vertical; min-height: 72px; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--error);
+  background: #fdf1f2;
+}
+.field-error {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--error);
+  margin-top: 6px;
+}
+.field.has-error .field-error { display: flex; }
+
+/* Sélecteur de quantité */
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg);
+}
+.qty-control button {
+  width: 42px; height: 42px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.qty-control button:hover { background: var(--line); }
+.qty-control button:active { transform: scale(0.94); }
+.qty-control input {
+  width: 52px;
+  text-align: center;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0;
+}
+.qty-control input:focus { outline: none; }
+
+/* Boutons radio "carte" pour paiement */
+.pay-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.pay-option:hover { border-color: var(--accent); }
+.pay-option input { accent-color: var(--accent); width: 17px; height: 17px; }
+.pay-option span { font-size: 14px; font-weight: 500; }
+.pay-option.is-checked {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+/* =========================================================================
+   LE TICKET — récapitulatif de commande en temps réel (élément signature)
+   ========================================================================= */
+.ticket {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.ticket__head {
+  padding: 18px 22px 14px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.ticket__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 2px;
+}
+.ticket__store {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0;
+}
+.ticket__body {
+  padding: 16px 22px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+}
+.ticket__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  color: var(--ink);
+}
+.ticket__row span:first-child {
+  color: var(--muted);
+}
+.ticket__row.is-updated {
+  animation: ticket-flash 0.5s ease;
+}
+@keyframes ticket-flash {
+  0% { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  100% { background: transparent; }
+}
+.ticket__divider {
+  border: none;
+  border-top: 1px dashed var(--line-strong);
+  margin: 10px 0;
+}
+.ticket__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 0 2px;
+}
+.ticket__total-label {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ticket__total-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 21px;
+  color: var(--accent-dark);
+}
+/* Bord perforé en bas du ticket, façon reçu de caisse */
+.ticket__perforation {
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 0, transparent 7px, var(--surface) 7.5px) 0 -7px / 20px 14px repeat-x,
+    var(--bg);
+}
+
+.ticket__cta {
+  padding: 16px 22px 22px;
+}
+
+.btn-whatsapp {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.btn-whatsapp:hover { filter: brightness(1.05); }
+.btn-whatsapp:active { transform: scale(0.98); }
+.btn-whatsapp.is-loading { pointer-events: none; opacity: 0.85; }
+.btn-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+.ticket__note {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+/* =========================================================================
+   BARRE STICKY MOBILE — total + CTA toujours visibles
+   ========================================================================= */
+.mobile-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(20, 21, 26, 0.08);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mobile-bar__total {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.mobile-bar__total-label {
+  font-size: 10.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mobile-bar__total-value {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 17px;
+}
+.mobile-bar .btn-whatsapp {
+  flex: 1;
+  padding: 13px 14px;
+  font-size: 14px;
+}
+@media (min-width: 940px) {
+  .mobile-bar { display: none; }
+}
+
+/* =========================================================================
+   TOAST erreur / succès
+   ========================================================================= */
+.toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-12px);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: var(--shadow-lift);
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================================
+   FOOTER
+   ========================================================================= */
+.site-footer {
+  text-align: center;
+  padding: 28px 20px 96px;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (min-width: 940px) {
+  .site-footer { padding-bottom: 32px; }
+}
